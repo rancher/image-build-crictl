@@ -3,7 +3,7 @@ name: "Update crictl version"
 
 sources:
   crictl:
-    name: "Get the three latest crictl minor versions"
+    name: "Get the four latest crictl minor versions"
     kind: shell
     spec:
       shell: /bin/bash
@@ -17,11 +17,11 @@ sources:
             jq -r '[.[] | select(.draft | not) | select(.prerelease | not) | .tag_name | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))] | .[]' |
             sort -Vr |
             awk -F. '!seen[$1 FS $2]++' |
-            head -n 3
+            head -n 4
         })"
 
-        if [[ "$(printf '%s\n' "$versions" | wc -l)" -ne 3 ]]; then
-          echo "Expected three crictl minor versions, found: $versions" >&2
+        if [[ "$(printf '%s\n' "$versions" | wc -l)" -ne 4 ]]; then
+          echo "Expected four crictl minor versions, found: $versions" >&2
           exit 1
         fi
 
@@ -29,7 +29,7 @@ sources:
 
 targets:
   tagfile:
-    name: "Bump the three latest crictl minor versions in TAG"
+    name: "Bump the four latest crictl minor versions in TAG"
     kind: file
     sourceid: crictl
     scmid: default
@@ -50,7 +50,7 @@ scms:
 
 actions:
   default:
-    title: 'Bump the three latest crictl minor versions'
+    title: 'Bump the four latest crictl minor versions'
     kind: github/pullrequest
     spec:
       merge:
