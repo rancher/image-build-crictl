@@ -5,7 +5,7 @@ FROM --platform=$BUILDPLATFORM rancher/mirrored-tonistiigi-xx:1.6.1 AS xx
 FROM --platform=$BUILDPLATFORM ${GO_IMAGE} AS builder
 # copy xx scripts to the build stage
 COPY --from=xx / /
-RUN apk add --no-cache file make git clang lld llvm
+RUN apk add --no-cache file make git clang lld llvm jq
 ARG TARGETPLATFORM
 RUN set -x && \
     xx-info env &&\
